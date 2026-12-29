@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
+from dsd_common.metrics import instrument
 from dsd_common.redis_client import init_redis
 from dsd_contracts.api import CafeReplyIn
 
@@ -47,3 +48,4 @@ async def replies(request: Request) -> JSONResponse:
 
 
 app = mcp.http_app()
+instrument(app)  # D61
