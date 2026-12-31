@@ -3,6 +3,14 @@
 
 Part of Dead Stock Doctor: the whole system, its docs and how to run it are in [dead-stock-doctor/dsd-platform](https://github.com/dead-stock-doctor/dsd-platform).
 
+**In short:**
+
+- MCP server for offers out and café replies in.
+- Sends loyalty offers and café deals, and revokes them when a batch sells out.
+- Café replies are data, never instructions; Prompt Shields screens them when a key is set.
+- Without a Content Safety key it logs "Prompt Shields: off in this demo build (no key)".
+- Simulated messaging adapter in this build.
+
 - **Owner:** Mohammad (B), team `@dead-stock-doctor/team-orchestration`
 - **Port:** 8104
 - **Image:** `ghcr.io/dead-stock-doctor/dsd-outreach-mcp:<git sha>` (and `:main`)
