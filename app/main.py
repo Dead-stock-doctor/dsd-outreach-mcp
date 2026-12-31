@@ -14,6 +14,7 @@ from dsd_common.metrics import instrument
 from dsd_common.redis_client import init_redis
 from dsd_contracts.api import CafeReplyIn
 
+from . import safety
 from .settings import settings
 from .tools import TOOLS, accept_reply, outreach
 
@@ -23,6 +24,7 @@ ACTION = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": Tru
 logging.basicConfig(level=settings.log_level, format="%(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
 init_redis(settings.redis_url)
+safety.log_status()
 
 mcp = FastMCP(SERVICE)
 for tool in TOOLS.values():
