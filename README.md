@@ -1,3 +1,29 @@
+<!-- repo-header -->
+# dsd-outreach-mcp
+
+Part of Dead Stock Doctor: the whole system, its docs and how to run it are in [dead-stock-doctor/dsd-platform](https://github.com/dead-stock-doctor/dsd-platform).
+
+- **Owner:** Mohammad (B), team `@dead-stock-doctor/team-orchestration`
+- **Port:** 8104
+- **Image:** `ghcr.io/dead-stock-doctor/dsd-outreach-mcp:<git sha>` (and `:main`)
+
+## Run
+
+```sh
+docker build -t dsd-outreach-mcp . && docker run --env-file .env -p 8104:8104 dsd-outreach-mcp
+# or the whole system: see dsd-platform (make clone-all && make up)
+```
+
+## Test
+
+```sh
+uv sync
+uv run ruff check .
+uv run pytest -q
+```
+
+<!-- /repo-header -->
+
 # outreach_mcp
 
 Offers out and café replies in, as MCP tools (D59).
